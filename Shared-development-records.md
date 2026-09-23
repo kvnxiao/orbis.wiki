@@ -23,7 +23,8 @@ Substantial designs can use a separate SPEC PR; later scoped amendments can comb
 
 Local-only plans require private files for another contributor to resume work. Mirroring them into
 issues introduces two records to reconcile. Issues contain the shared plan; local files contain scratch
-work and detailed evidence.
+work and raw evidence. [Checkpoint journals](Checkpoint-journals) define the shared authored work
+history and selective retrieval policy.
 
 Decision files in the source repository require a repository change for each record. Wiki changes can
 be published independently of source changes. Issue conversations can contain the deliberation,
