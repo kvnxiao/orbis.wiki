@@ -6,7 +6,7 @@ Scope: Repository development records and retrieval.
 
 ## Decision
 
-Within authorized shared work, issue comments store authored checkpoint artifacts after every completed agent assignment, including reviews with no findings, and at blocked or interrupted handoffs. Each checkpoint contains one or more summaries of the work, findings, rationale, verification, and remaining obligations. Raw conversation turns, tool calls, and JSONL are excluded.
+Within authorized shared work, issue comments store authored checkpoint artifacts after every completed agent assignment, including reviews with no findings, and at blocked or interrupted handoffs. Each packet has a structured metadata table identifying its authoring agent and model, assignment, outcome, and source revision, followed by the result, evidence, and next action. When an author summarizes another agent's work, the packet identifies that agent and model separately. GitHub's comment creation timestamps record publication time; packets omit recording timestamps, work intervals, and durations. Raw conversation turns, tool-call dumps, and JSONL are excluded.
 
 Comments remain append-only by convention; corrections appear in new comments linking earlier records. GitHub permits edits and deletion, so this is not a tamper-proof audit store. The issue body contains the compact current plan and handoff. Agents batch necessary body edits and skip unchanged writes.
 
@@ -24,7 +24,7 @@ Fetching entire comment threads on every resume spends context on historical det
 
 ## Consequences and reconsideration
 
-The orchestrator authors and publishes records at checkpoints. Missing publication, unmeasured time, and incomplete retrospective coverage remain explicit. Outages leave unpublished local drafts; checkpoint comments do not transfer unpushed code.
+The orchestrator verifies and publishes authored records at checkpoints. Missing publication and incomplete retrospective coverage remain explicit. Outages leave unpublished local drafts; checkpoint comments do not transfer unpushed code.
 
 Reconsider storage if issue volume, retrieval limits, or retention requirements prevent reliable resumption or retrospectives. Historical summaries do not override the approved contract or grant execution authority.
 
