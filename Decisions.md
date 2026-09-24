@@ -5,9 +5,11 @@ current source and versions before relying on historical constraints.
 
 | Scope | Decision or constraint | Status | Record |
 | --- | --- | --- | --- |
-| Repository development | Keep plans in issues, behavior in SPECs, and rationale in the wiki; developers merge verified PRs. | Accepted | [Shared development records](Shared-development-records) |
-| Checkpoint persistence | Keep authored checkpoint artifacts in append-only issue comments; retrieve history only when needed and keep GitHub prose naturally wrapping. | Accepted | [Checkpoint journals](Checkpoint-journals) |
+| Repository development | Track package behavior changes in issues and deliver fixes and documentation by PR alone; keep behavior in SPECs; record unreleased-package decisions on the initiative issue and repository-wide decisions in the wiki; developers merge verified PRs. | Accepted | [Shared development records](Shared-development-records) |
+| Checkpoint persistence | Publish authored checkpoint comments at stage transitions, blocked or interrupted handoffs, and delivery; retrieve history only when needed and keep GitHub prose naturally wrapping. | Accepted | [Checkpoint journals](Checkpoint-journals) |
 
-Add a record when a choice creates or replaces a lasting constraint and its consequential rationale
-is not clear from current code or the SPEC. Keep routine discoveries in checkpoint comments. Preserve
-superseded records and link their replacements.
+Add a record here for a repository-wide constraint, or for a package with a stable release, when a
+choice creates or replaces a lasting constraint and its consequential rationale is not clear from
+current code or the SPEC. A package without a stable release records its decisions as comments on
+its initiative issue. Keep routine discoveries in checkpoint comments. Preserve superseded records
+and link their replacements.
