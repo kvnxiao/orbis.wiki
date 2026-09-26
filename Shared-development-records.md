@@ -1,6 +1,6 @@
 # Shared development records
 
-Status: Accepted
+Status: Accepted. Hierarchy terminology is superseded by [Issue classification](Issue-classification); the remaining decisions below still apply.
 
 Scope: Repository development, planning, and delivery.
 
