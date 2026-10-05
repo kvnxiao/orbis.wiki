@@ -10,7 +10,7 @@ Use Effect v4 as the preferred implementation library across Orbis reference pac
 
 Use Effect when the benefits outweigh added complexity and runtime cost. If it makes code quality or legibility worse, keep the clearer implementation. Uniform syntax alone does not justify a wrapper, service, or runtime. Import, execution, allocation, and memory costs are nonzero; measure consequential or uncertain costs with equivalent work.
 
-Keep this choice in `AGENTS.md`, coding guidance, and implementation issues. Never mention Effect as a library choice or requirement in a package SPEC or the SPEC template. Specifications continue to describe observable behavior for independent implementers. A library migration does not itself require a behavioral amendment.
+Keep this choice in the agent coding guidance and implementation issues. Never mention Effect as a library choice or requirement in a package SPEC or the SPEC template. Specifications continue to describe observable behavior for independent implementers. A library migration does not itself require a behavioral amendment.
 
 Use the selected installation's `AGENTS.md`, linked examples, and public source documentation for version-specific guidance. Keep local rules focused on discovery and integration constraints instead of copying the upstream manual. Preserve existing TypeBox boundary contracts and Pi's ownership of host responsibilities.
 
@@ -47,4 +47,5 @@ Revalidate installed guidance and integration checks when the selected v4 versio
 - [Effect adoption initiative](https://github.com/kvnxiao/orbis/issues/51)
 - [Effect research](https://github.com/kvnxiao/orbis/blob/a63bcf978ea2be33dc20a902c05d8ea4c67bc464/docs/effect-ts-research.md)
 - [Package specifications](https://github.com/kvnxiao/orbis/blob/main/docs/specifications.md)
-- [Shared development records](Shared-development-records)
+- [Effect adoption guidance](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/effect-adoption.md)
+- [Work tracking](Work-tracking)

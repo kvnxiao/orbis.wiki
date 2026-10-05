@@ -2,25 +2,27 @@
 
 Status: Accepted
 
-Scope: Repository development records and retrieval.
+Scope: Development records and their retrieval for issue-backed work.
 
 ## Decision
 
-Within authorized shared work, the orchestrator publishes an authored checkpoint packet as an issue comment at each stage transition, at a blocked or interrupted handoff, and at delivery. The packet summarizes every assignment completed since the previous checkpoint, including reviews with no findings; an intermediate assignment does not get its own comment. Each packet has a structured metadata table identifying its authoring agent and model, assignment, outcome, and source revision, followed by the result, evidence, and next action. When an author summarizes another agent's work, the packet identifies that agent and model separately. GitHub's comment creation timestamps record publication time; packets omit recording timestamps, work intervals, and durations. Raw conversation turns, tool-call dumps, and JSONL are excluded.
+Within authorized issue-backed work, the orchestrator publishes an authored checkpoint packet as an issue comment at each stage transition, at a blocked or interrupted handoff, and at delivery. The packet summarizes every assignment completed since the previous checkpoint, including reviews with no findings; an intermediate assignment does not get its own comment. PR-only work uses its PR body as the record instead.
 
-Comments remain append-only by convention; corrections appear in new comments linking earlier records. GitHub permits edits and deletion, so this is not a tamper-proof audit store. The issue body contains the compact current plan and handoff. Agents batch necessary body edits and skip unchanged writes.
+Each packet starts with a metadata table that identifies its authoring agent and model, assignment, outcome, and source revision, followed by the result, evidence, and next action. When the orchestrator summarizes another agent's work, the packet identifies that agent and model separately. GitHub's comment creation timestamps record publication time, so packets omit recording timestamps, work intervals, and durations. Packets do not include raw conversation turns, tool-call dumps, or JSONL. A brainstorm checkpoint stays private until the developer approves the complete design.
 
-For routine task discovery and resumption, agents request issue metadata and bodies without comments. Agents fetch selected checkpoint records only to resolve a gap, inspect supporting evidence, or conduct a requested retrospective. Retrospectives can produce reusable conclusions and approved decisions in the record location the decision's scope requires.
+Comments are append-only by convention, and a correction appears in a new comment that links the earlier record. GitHub permits edits and deletion, so comments are not a tamper-proof audit store. The issue body has the compact current plan and the Current handoff table. Agents batch necessary body edits and skip unchanged writes.
 
-GitHub issue and PR bodies and comments use one physical line per prose paragraph or list item, preserving Markdown structure and code blocks. Publication drafts remain outside formatter reflow, including during prose audits.
+For routine task discovery and resumption, agents request issue metadata and bodies without comments. They fetch selected checkpoint records only to resolve a gap, inspect supporting evidence, or run a requested retrospective. A retrospective can produce reusable conclusions and approved decisions in the record location that the decision's scope requires.
+
+GitHub issue and PR bodies and comments use one physical line per prose paragraph or list item, and preserve Markdown structure and code blocks. Publication drafts stay outside formatter reflow, including during prose audits.
 
 ## Constraints and alternatives
 
-Cross-machine resumption needs a current shared plan, durable work summaries, and pushed source changes. Keeping only ignored local records loses access to the history when changing machines. Committing journals alongside code adds review files unrelated to the implementation.
+Cross-machine resumption needs a current shared plan, durable work summaries, and pushed source changes. Keeping only ignored local records loses the history when changing machines, and committing journals alongside code adds review files unrelated to the implementation.
 
-Issue comments attach records to the work without another repository to configure or maintain. A separate journal repository or the wiki's Git repository can store more structured history, but either requires its own indexing and synchronization. The wiki stores distilled conclusions; work issues retain checkpoint evidence.
+Issue comments attach records to the work without another repository to configure or maintain. A separate journal repository or the wiki's Git repository can store more structured history, but either needs its own indexing and synchronization. The wiki stores distilled conclusions, and work issues keep checkpoint evidence.
 
-Fetching entire comment threads on every resume spends context on historical details. Explicit field selection and direct comment retrieval keep ordinary task selection bounded. A comprehensive retrospective requires deliberate pagination rather than relying on issue search results.
+Fetching entire comment threads on every resume spends context on historical details. Explicit field selection and direct comment retrieval keep ordinary task selection bounded. A comprehensive retrospective needs deliberate pagination, because issue search results are not exhaustive.
 
 ## Explored alternatives
 
@@ -30,8 +32,13 @@ Fetching entire comment threads on every resume spends context on historical det
 
 ## Consequences and reconsideration
 
-The orchestrator verifies and publishes authored records at checkpoints. Missing publication and incomplete retrospective coverage remain explicit. Outages leave unpublished local drafts; checkpoint comments do not transfer unpushed code. Work between two checkpoints has no shared record until the next checkpoint is published.
+The orchestrator verifies and publishes authored records at checkpoints. Missing publication and incomplete retrospective coverage remain explicit. An outage leaves unpublished local drafts, and checkpoint comments do not transfer unpushed code. Work between two checkpoints has no shared record until the next checkpoint is published.
 
-Reconsider storage if issue volume, retrieval limits, or retention requirements prevent reliable resumption or retrospectives. Reconsider the cadence if resumption between transitions loses work that a per-assignment record would have preserved. Historical summaries do not override the approved contract or grant execution authority.
+Reconsider the storage if issue volume, retrieval limits, or retention requirements prevent reliable resumption or retrospectives. Reconsider the cadence if resumption between transitions loses work that a per-assignment record would have preserved. Historical summaries do not override the approved contract or grant execution authority.
 
-The [development workflow](https://github.com/kvnxiao/orbis/blob/main/docs/development-workflow.md) defines the publication and retrieval procedure. [Issue #33](https://github.com/kvnxiao/orbis/issues/33) tracks its repository delivery.
+## References
+
+- [Checkpoint rules](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/checkpoints.md): when to publish, the packet format, and publication recovery.
+- [Starting work](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/starting-work.md): bounded GitHub retrieval during resumption.
+- [Work tracking](Work-tracking): work paths and where each record lives.
+- [Issue #33](https://github.com/kvnxiao/orbis/issues/33): the repository delivery of checkpoint journals.
