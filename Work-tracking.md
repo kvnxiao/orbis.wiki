@@ -1,6 +1,6 @@
 # Work tracking
 
-Status: Accepted
+Status: Accepted; the session-start index read is superseded by [Lean agent workflow](Lean-agent-workflow)
 
 Scope: Repository development, planning, issue classification, decision records, and delivery across Orbis.
 
@@ -24,7 +24,7 @@ Issues are classified on two independent axes: delivery role and primary work ki
 - Every issue has exactly one `level:*` label and one primary `kind:*` label. A PR has only a primary `kind:*` label, chosen by its deliverable. These labels replace GitHub's default labels, and every existing open and closed issue has them.
 - A feature in the Design stage remains feature work. Design is the primary kind only when an approved design is itself the deliverable.
 
-Classification preserves issue content and native relationships. It does not authorize work, change issue state, or replace acceptance checks; the issue's existing records keep its execution state and permissions. The [GitHub records rules](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/github-markdown.md) define each label and how agents apply it.
+Classification preserves issue content and native relationships. It does not authorize work, change issue state, or replace acceptance checks; the issue's existing records keep its execution state and permissions. The [GitHub records rules](https://github.com/kvnxiao/orbis/blob/405932fbefac5e3955b4fcb03166022fcdeecc7a/.agents/shared/github-markdown.md) define each label and how agents apply it.
 
 ### Where behavior, plans, and decisions live
 
@@ -81,6 +81,6 @@ Reconsider:
 ## References
 
 - [Development workflow overview](https://github.com/kvnxiao/orbis/blob/main/docs/development-workflow.md)
-- [Work paths and issue records](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/work-paths.md)
-- [Decision record rules](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/decisions.md)
+- [Work paths and issue records](https://github.com/kvnxiao/orbis/blob/405932fbefac5e3955b4fcb03166022fcdeecc7a/.agents/shared/work-paths.md)
+- [Decision record rules](https://github.com/kvnxiao/orbis/blob/405932fbefac5e3955b4fcb03166022fcdeecc7a/.agents/shared/decisions.md)
 - [Checkpoint journals](Checkpoint-journals)

@@ -1,6 +1,6 @@
 # Checkpoint journals
 
-Status: Accepted
+Status: Accepted; the checkpoint cadence and Model lookup are superseded by [Lean agent workflow](Lean-agent-workflow)
 
 Scope: Development records and their retrieval for issue-backed work.
 
@@ -38,7 +38,7 @@ Reconsider the storage if issue volume, retrieval limits, or retention requireme
 
 ## References
 
-- [Checkpoint rules](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/checkpoints.md): when to publish, the packet format, and publication recovery.
-- [Starting work](https://github.com/kvnxiao/orbis/blob/main/.agents/shared/starting-work.md): bounded GitHub retrieval during resumption.
+- [Checkpoint rules](https://github.com/kvnxiao/orbis/blob/405932fbefac5e3955b4fcb03166022fcdeecc7a/.agents/shared/checkpoints.md): when to publish, the packet format, and publication recovery.
+- [Starting work](https://github.com/kvnxiao/orbis/blob/405932fbefac5e3955b4fcb03166022fcdeecc7a/.agents/shared/starting-work.md): bounded GitHub retrieval during resumption.
 - [Work tracking](Work-tracking): work paths and where each record lives.
 - [Issue #33](https://github.com/kvnxiao/orbis/issues/33): the repository delivery of checkpoint journals.
