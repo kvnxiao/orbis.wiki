@@ -1,6 +1,6 @@
 # Work tracking
 
-Status: Accepted; the session-start index read is superseded by [Lean agent workflow](Lean-agent-workflow)
+Status: Accepted; the session-start index read is superseded by [Lean agent workflow](Lean-agent-workflow), and issue-body plan authority by [Specification and plan workflows](Global-specification-workflows)
 
 Scope: Repository development, planning, issue classification, decision records, and delivery across Orbis.
 

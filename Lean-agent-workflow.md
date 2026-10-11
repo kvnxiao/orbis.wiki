@@ -1,6 +1,6 @@
 # Lean agent workflow
 
-Status: Accepted
+Status: Accepted; plan storage, contract-skill routing, and Model lookup are superseded by [Specification and plan workflows](Global-specification-workflows)
 
 Scope: How agent sessions load repository instructions, record issue state, publish checkpoints and decision records, and read this wiki.
 

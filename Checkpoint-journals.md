@@ -1,6 +1,6 @@
 # Checkpoint journals
 
-Status: Accepted; the checkpoint cadence and Model lookup are superseded by [Lean agent workflow](Lean-agent-workflow)
+Status: Accepted; the checkpoint cadence is superseded by [Lean agent workflow](Lean-agent-workflow), and plan storage and Model lookup by [Specification and plan workflows](Global-specification-workflows)
 
 Scope: Development records and their retrieval for issue-backed work.
 

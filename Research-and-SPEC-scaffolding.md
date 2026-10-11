@@ -1,6 +1,6 @@
 # Research and SPEC scaffolding
 
-Status: Accepted
+Status: Accepted; local specification and research format ownership is superseded by [Specification and plan workflows](Global-specification-workflows)
 
 Scope: Research behind package contracts and repository standards, how a SPEC links that research, and how a new package is scaffolded.
 
