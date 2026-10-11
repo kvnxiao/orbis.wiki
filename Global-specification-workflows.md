@@ -1,6 +1,6 @@
 # Specification and plan workflows
 
-Status: Accepted; integration awaits developer merge of [PR 93](https://github.com/kvnxiao/orbis/pull/93).
+Status: Accepted and integrated by [PR 93](https://github.com/kvnxiao/orbis/pull/93).
 
 Scope: Specification and research formats, executable plans, agent delegation, GitHub tracking, and checkpoint model attribution.
 

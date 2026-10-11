@@ -1,6 +1,6 @@
 # Instruction loading and conformance review
 
-Status: Accepted; integration awaits developer merge of [PR 93](https://github.com/kvnxiao/orbis/pull/93).
+Status: Accepted and integrated by [PR 93](https://github.com/kvnxiao/orbis/pull/93).
 
 Scope: Repository instruction placement, README guidance, and package conformance review across agent hosts.
 
